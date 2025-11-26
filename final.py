@@ -13,7 +13,7 @@ class PasswordGeneratorGUI:
         self.crear_estilo()
         self.crear_widgets()
 
-    # ----------------------- ESTILOS VISUALES -------------------------
+    # los eztlios que usamos para que se vea bonito
     def crear_estilo(self):
         style = ttk.Style()
         style.configure("TLabel", font=("Segoe UI", 11))
@@ -22,10 +22,10 @@ class PasswordGeneratorGUI:
         style.configure("Success.TLabel", foreground="green")
         style.configure("Error.TLabel", foreground="red")
 
-    # ----------------------- WIDGETS PRINCIPALES ----------------------
+    #WIDGETS 
     def crear_widgets(self):
 
-        # --- Campo: longitud de contraseña ---
+        # lsd  longitud de contraseña ---
         ttk.Label(self.root, text="Longitud de la contraseña:").grid(
             row=0, column=0, padx=20, pady=15, sticky="w"
         )
@@ -46,7 +46,7 @@ class PasswordGeneratorGUI:
         self.combo_seguridad.grid(row=1, column=1, padx=10, pady=15)
         self.combo_seguridad.current(0)
 
-        # --- Checkbox: incluir símbolos ---
+        # - Checkbox: incluir símbolos 
         self.incluir_simbolos = tk.BooleanVar()
         self.check_simbolos = ttk.Checkbutton(
             self.root,
@@ -55,7 +55,7 @@ class PasswordGeneratorGUI:
         )
         self.check_simbolos.grid(row=2, column=0, columnspan=2, padx=20, pady=10, sticky="w")
 
-        # --- Botón generar ---
+        
         self.btn_generar = ttk.Button(
             self.root,
             text="Generar Contraseña",
@@ -63,7 +63,6 @@ class PasswordGeneratorGUI:
         )
         self.btn_generar.grid(row=3, column=0, columnspan=2, pady=20)
 
-        # --- Campo resultado ---
         ttk.Label(self.root, text="Contraseña generada:").grid(
             row=4, column=0, padx=20, pady=10, sticky="w"
         )
@@ -71,11 +70,11 @@ class PasswordGeneratorGUI:
         self.entry_resultado = ttk.Entry(self.root, width=40)
         self.entry_resultado.grid(row=4, column=1, padx=10, pady=10)
 
-        # --- Etiqueta de estado ---
+        
         self.lbl_estado = ttk.Label(self.root, text="")
         self.lbl_estado.grid(row=5, column=0, columnspan=2, pady=15)
 
-    # ----------------------- VALIDACIONES ----------------------------
+    # validamos
     def validar(self):
         try:
             longitud = int(self.entry_longitud.get())
@@ -87,13 +86,13 @@ class PasswordGeneratorGUI:
             self.actualizar_estado("Ingresa un número válido.", error=True)
             return None
 
-    # ----------------------- GENERAR CONTRASEÑA -----------------------
+    #  aqui generamos contra
     def generar_contrasena(self):
         longitud = self.validar()
         if longitud is None:
             return
 
-        # Definir caracteres según nivel
+        #le decimos cuantos caracteres 
         nivel = self.combo_seguridad.get()
         caracteres = string.ascii_letters
 
@@ -105,7 +104,7 @@ class PasswordGeneratorGUI:
         if self.incluir_simbolos.get():
             caracteres += "!@#$%^&*()-_=+{}[]:;,.?"
 
-        # Generar contraseña
+        # aqui ponemos las contrasema
         contrasena = "".join(random.choice(caracteres) for _ in range(longitud))
 
         self.entry_resultado.delete(0, tk.END)
@@ -113,7 +112,7 @@ class PasswordGeneratorGUI:
 
         self.actualizar_estado("Contraseña generada con éxito.", error=False)
 
-    # ----------------------- ETIQUETA ESTADO --------------------------
+    
     def actualizar_estado(self, mensaje, error=False):
         if error:
             self.lbl_estado.config(text=mensaje, style="Error.TLabel")
@@ -121,7 +120,7 @@ class PasswordGeneratorGUI:
             self.lbl_estado.config(text=mensaje, style="Success.TLabel")
 
 
-# ------------------------ EJECUCIÓN --------------------------------
+ # aqui ejecutamos xdx xd
 if __name__ == "__main__":
     root = tk.Tk()
     app = PasswordGeneratorGUI(root)
